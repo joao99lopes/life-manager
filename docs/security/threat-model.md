@@ -1,6 +1,6 @@
 # Modelo de ameaças (v0.1, rascunho)
 
-- **Estado:** Proposta. Nada aqui foi testado nem revisto por um especialista de segurança.
+- **Estado:** Proposta, com as quatro decisões da secção 10 já tomadas pelo utilizador. Nada aqui foi testado nem revisto por um especialista de segurança.
 - **Data:** 2026-12-31
 - **Âmbito:** aplicação local-first com sincronização, cifragem dos conteúdos privados e identidade por conta Google. A stack ainda não está escolhida: este documento fixa **o que se protege, de quem e com que limites**, para que as escolhas técnicas (ADR seguintes) sejam avaliadas contra ele.
 - **Vocabulário de estados:** Confirmado, Preferência, Hipótese, Delegado, Pendente, Futuro.
@@ -88,7 +88,7 @@ As mitigações são **candidatas**, não decisões. Cada uma exige ADR próprio
 | T5 | Dispositivo perdido ou roubado | AC4 | Armazenamento local cifrado, chaves no armazém seguro do sistema, bloqueio por inatividade, revogação individual | Dados já no dispositivo (NO5) |
 | T6 | Revogação offline: o dispositivo revogado ainda sincroniza | AC4, AC5 | Rotação de chaves por época; recusa de operações com chave antiga | Médio. A política offline é **Delegado** (P31) |
 | T7 | Conta Google comprometida | AC1 | A identidade não dá acesso às chaves; mesmo autenticado, o atacante não decifra | Pode apagar ou corromper dados no servidor. Backups versionados mitigam |
-| T8 | Calendário: tokens e consentimento | AC1, AC6 | Pedido de leitura mínimo; tokens apenas no dispositivo; autorização separada do login | Em modo de teste os tokens expiram ao fim de 7 dias; verificação pode ser exigida. Decisão pendente |
+| T8 | Calendário: tokens e consentimento | AC1, AC6 | Pedido de leitura mínimo; tokens apenas no dispositivo; autorização separada do login | Em modo de teste os tokens expiram ao fim de 7 dias; verificação pode ser exigida. Decidido: modo de teste com reautorização semanal (secção 10) |
 | T9 | Notificações revelam conteúdo | AC4 | Lembretes agendados localmente no Android, sem servidor de push; valores ocultos por defeito; na web, só dentro da aplicação | Baixo |
 | T10 | Documentos e faturas processados por terceiros | AC3 | Processamento local primeiro; nenhum serviço externo sem aprovação explícita | Depende de testes de OCR e QR |
 | T11 | Credenciais bancárias ou fiscais | AC2, AC3 | Fora do âmbito inicial; se existirem, apenas no dispositivo e nunca no servidor | Futuro |
@@ -118,12 +118,12 @@ Outros projetos que sincronizam dados cifrados reconhecem o mesmo limite: o cont
 
 ## 10. Pendentes e investigações seguintes
 
-**Decisões do utilizador (a discutir)**
+**Decisões do utilizador (2026-12-31)**
 
-1. Aceitar, na fase 1, que a web seja servida pelo teu próprio servidor sem garantia contra operador malicioso (apenas contra fuga e intrusão).
-2. Adotar o cliente Android assinado como referência de segurança para a fase 2.
-3. Aceitar que o servidor veja volume, momentos e número de dispositivos.
-4. Calendário: modo de teste com reautorização semanal, publicação com verificação, ou adiar o calendário.
+1. **Confirmado (aceitação condicionada):** na fase 1, a web é servida pelo próprio servidor do utilizador, sem garantia contra operador malicioso (apenas contra fuga e intrusão). Reavaliar antes da fase 2.
+2. **Confirmado:** o cliente Android assinado é a referência de segurança na fase 2.
+3. **Confirmado:** o servidor pode ver volume, momentos e número de dispositivos.
+4. **Confirmado:** calendário em modo de teste, com reautorização semanal. Rever se a verificação do Google passar a ser necessária.
 
 **Investigações, por ordem sugerida (cada uma termina em ADR)**
 
