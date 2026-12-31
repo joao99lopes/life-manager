@@ -1,0 +1,22 @@
+# Docker Compose skeleton (DRAFT). No application services yet: the stack is not decided.
+# Use via scripts/dc.ps1 only (project name "lm", fixed labels, hardening defaults).
+name: lm
+
+x-hardening: &hardening
+  labels:
+    lm.project: lm
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  read_only: true
+
+services:
+  sandbox:
+    <<: *hardening
+    profiles: ["tools"]
+    image: debian:bookworm-slim   # TODO: pin by digest when the first real image is chosen
+    network_mode: none
+    working_dir: /work
+    volumes:
+      - "./:/work:ro"
+    tmpfs: ["/tmp"]
+    command: ["sh", "-c", "echo sandbox ok"]
